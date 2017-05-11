@@ -32,7 +32,7 @@ Sample:
 ---------- Server-wide settings ----------
 
 -- (see http://prosody.im/doc/creating_accounts for info)
-admins = { "fabian.maier@localdev.myenvoy.de"  }
+admins = { }
 
 -- Documentation on modules can be found at: http://prosody.im/doc/modules
 modules_enabled = {
@@ -44,6 +44,9 @@ modules_enabled = {
                 "dialback"; -- s2s dialback support
                 "disco"; -- Service discovery
                 "posix"; -- POSIX functionality, sends server to background, enables syslog, etc.
+
+        -- Admin interfaces
+                "admin_telnet";
 
         -- Not essential, but recommended
                 "private"; -- Private XML storage (for room bookmarks, etc.)
