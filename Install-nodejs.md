@@ -1,3 +1,5 @@
+***Deprecated, MyEnvoy does NOT USE nodejs anymore.***
+
 # Why?
 Nodejs is required for the chat.
 
