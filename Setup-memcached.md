@@ -1,3 +1,5 @@
+***Deprecated, MyEnvoy uses normal session storage again, but you CAN use memcached if you prefer.***
+
 # Why?
 MyEnvoy uses memcached for session storage. Sessions can thus be shared between PHP and Nodejs.
 
