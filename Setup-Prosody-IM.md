@@ -71,3 +71,12 @@ VirtualHost "myenvoy.de"
 Then, restart Prosody.
 
 ```$ sudo /etc/init.d/prosody restart```
+
+### nginx
+
+```nginx
+location /http-bind {
+        proxy_pass http://127.0.0.1:5280;
+        proxy_set_header Host myenvoy.de;
+        tcp_nodelay on;
+}
