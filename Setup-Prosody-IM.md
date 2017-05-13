@@ -23,40 +23,27 @@ Actually install Prosody
 Sample:
 
 ```cfg
--- Prosody XMPP Server Configuration
---
--- Information on configuring Prosody can be found on
--- website at http://prosody.im/doc/configure
-
-
----------- Server-wide settings ----------
-
--- (see http://prosody.im/doc/creating_accounts for info)
 admins = { }
 
--- Documentation on modules can be found at: http://prosody.im/doc/modules
 modules_enabled = {
 
         -- Generally required
                 "roster"; -- Allow users to have a roster. Recommended ;)
                 "saslauth"; -- Authentication for clients and servers. Recommended if you want to log in.
                 "tls"; -- Add support for secure TLS on c2s/s2s connections
-                "dialback"; -- s2s dialback support
-                "disco"; -- Service discovery
-                "posix"; -- POSIX functionality, sends server to background, enables syslog, etc.
+                "posix"; -- Enable mod_posix
 
         -- Admin interfaces
-                "admin_telnet";
-
-        -- Not essential, but recommended
-                "private"; -- Private XML storage (for room bookmarks, etc.)
-                "vcard"; -- Allow users to set vCards
-
-        -- Nice to have
-                "ping"; -- Replies to XMPP pings with pongs
+                "admin_telnet"; -- Opens telnet console interface on localhost port 5582
 
         -- HTTP modules
                 "bosh"; -- Enable BOSH clients, aka "Jabber over HTTP"
+};
+
+modules_disabled = {
+        -- "offline"; -- Store offline messages
+        -- "c2s"; -- Handle client connections
+        "s2s"; -- Handle server-to-server connections
 };
 
 allow_registration = false;
@@ -65,25 +52,18 @@ c2s_require_encryption = false
 
 s2s_secure_auth = true
 
--- Required for init scripts and prosodyctl
 pidfile = "/var/run/prosody/prosody.pid"
 
 authentication = "internal_plain"
 
--- Logging configuration
--- For advanced logging see http://prosody.im/doc/logging
 log = {
         info = "/var/log/prosody/prosody.log"; -- Change 'info' to 'debug' for verbose logging
         error = "/var/log/prosody/prosody.err";
         "*syslog";
 }
 
------------ Virtual hosts -----------
-
-VirtualHost "localhost"
-
-VirtualHost "localdev.myenvoy.de"
-        enabled = true -- Remove this line to enable this host
+VirtualHost "myenvoy.de"
+        enable = true
 ```
 
 * Registration is disabled, because MyEnvoy does this for the users
