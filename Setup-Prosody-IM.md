@@ -23,6 +23,7 @@ Actually install Prosody
 Sample:
 
 ```cfg
+
 admins = { }
 
 modules_enabled = {
@@ -46,6 +47,8 @@ modules_disabled = {
         "s2s"; -- Handle server-to-server connections
 };
 
+cross_domain_bosh = true
+
 allow_registration = false;
 
 c2s_require_encryption = false
@@ -55,6 +58,8 @@ s2s_secure_auth = true
 pidfile = "/var/run/prosody/prosody.pid"
 
 authentication = "internal_plain"
+
+disable_sasl_mechanisms = {}; -- Set of mechanisms that will never be offered. Introduced in 0.10. None, because MyEnvoy uses "DIGEST-MD5"
 
 log = {
         info = "/var/log/prosody/prosody.log"; -- Change 'info' to 'debug' for verbose logging
